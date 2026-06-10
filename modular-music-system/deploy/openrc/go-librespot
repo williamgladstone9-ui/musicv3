@@ -1,0 +1,26 @@
+#!/sbin/openrc-run
+# OpenRC service for go-librespot (online Spotify Connect backend).
+#
+# Install:  cp go-librespot /etc/init.d/ && chmod +x /etc/init.d/go-librespot
+#           rc-update add go-librespot default
+#
+# go-librespot will fail to reach Spotify when offline; that's fine -- the
+# Python manager detects offline and routes everything to MPD instead.
+
+name="go-librespot"
+description="Spotify Connect backend (online streaming)"
+
+: "${LIBRESPOT_USER:=music}"
+
+command="/usr/local/bin/go-librespot"
+command_args="--config_dir /home/music/.config/go-librespot"
+command_user="${LIBRESPOT_USER}"
+command_background="yes"
+pidfile="/run/go-librespot.pid"
+output_log="/var/log/go-librespot.log"
+error_log="/var/log/go-librespot.log"
+
+depend() {
+    need net
+    after alsa
+}

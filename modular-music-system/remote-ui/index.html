@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Music Remote</title>
+
+<!-- Make it behave like a native app once "Add to Home Screen" is used. -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Music Remote" />
+<meta name="theme-color" content="#0c0d12" />
+<link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="phone">
+
+  <!-- top status -->
+  <div class="topbar">
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></div>
+    <button class="gear" id="gearBtn" aria-label="Settings">&#9881;</button>
+  </div>
+
+  <!-- album art -->
+  <div class="art" id="art"><span class="glyph" id="glyph">&#9834;</span></div>
+
+  <!-- track info -->
+  <div class="src" id="src">LOCAL</div>
+  <div class="title" id="title">Nothing playing</div>
+  <div class="artist" id="artist">&mdash;</div>
+
+  <!-- scrubber -->
+  <div class="seekrow">
+    <span class="t" id="cur">0:00</span>
+    <input type="range" id="seek" min="0" max="100" value="0" />
+    <span class="t" id="dur">0:00</span>
+  </div>
+
+  <!-- transport -->
+  <div class="transport">
+    <button class="tbtn" id="prev" aria-label="Previous">&#9198;</button>
+    <button class="play" id="play" aria-label="Play or pause">&#9654;</button>
+    <button class="tbtn" id="next" aria-label="Next">&#9197;</button>
+  </div>
+
+  <!-- volume -->
+  <div class="volrow">
+    <button class="mute" id="mute" aria-label="Mute">&#128266;</button>
+    <input type="range" id="vol" min="0" max="100" value="50" />
+  </div>
+
+  <div class="hint">Output &rarr; RT AUX jack</div>
+
+  <!-- settings sheet -->
+  <div class="sheet" id="sheet">
+    <div class="sheet-card">
+      <h3>Connect to the music box</h3>
+      <p>If the remote can't find it, enter the RT's address.</p>
+      <label>Host</label>
+      <input type="text" id="hostInput" placeholder="music.local" />
+      <label>Port</label>
+      <input type="text" id="portInput" placeholder="8000" inputmode="numeric" />
+      <div class="sheet-actions">
+        <button class="btn ghost" id="sheetCancel">Cancel</button>
+        <button class="btn" id="sheetSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

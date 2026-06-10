@@ -1,0 +1,119 @@
+/* Music Remote — phone web app.
+   Written conservatively for Safari 12 (iPhone 5s, iOS 12): no CSS nesting,
+   no gap-in-flex reliance, no env() dependence for core layout. */
+:root{
+  --bg:#0c0d12; --panel:#171924; --line:#262a3b;
+  --txt:#eef0f7; --mut:#878ba6; --accent:#1db954; --blue:#5b8def; --danger:#ff5670;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,Helvetica,Arial,sans-serif;
+  background:#0c0d12;
+  background:radial-gradient(120% 60% at 50% 0%,#1a1d2e 0%,#0c0d12 60%);
+  color:var(--txt);
+  -webkit-user-select:none;user-select:none;
+  overflow:hidden;
+}
+#phone{
+  height:100%;
+  max-width:480px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;
+  padding:14px 22px calc(18px + env(safe-area-inset-bottom,0));
+  padding-top:calc(14px + env(safe-area-inset-top,0));
+}
+
+/* top bar */
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.status{display:flex;align-items:center;font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);margin-right:8px}
+.dot.on{background:var(--accent);box-shadow:0 0 10px rgba(29,185,84,.7)}
+.dot.off{background:var(--danger)}
+.gear{background:none;border:0;color:var(--mut);font-size:22px;padding:4px 6px;cursor:pointer}
+
+/* album art */
+.art{
+  width:100%;max-width:330px;
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(145deg,#23263a,#14151f);
+  box-shadow:0 16px 44px rgba(0,0,0,.5);
+  position:relative;margin:8px 0 18px;
+}
+.art:before{content:"";display:block;padding-top:100%}
+.art img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.glyph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:88px;color:var(--mut)}
+
+/* info */
+.src{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--mut);margin-bottom:6px}
+.title{
+  font-size:24px;font-weight:800;text-align:center;line-height:1.15;
+  width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;
+}
+.artist{font-size:15px;color:var(--mut);text-align:center;margin-bottom:18px;
+  width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* sliders shared */
+input[type=range]{
+  -webkit-appearance:none;appearance:none;height:6px;border-radius:6px;
+  background:var(--line);outline:none;width:100%;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+
+/* scrubber */
+.seekrow{display:flex;align-items:center;width:100%;margin-bottom:22px}
+.seekrow .t{font-size:12px;color:var(--mut);width:42px;text-align:center;
+  font-variant-numeric:tabular-nums}
+.seekrow input{margin:0 8px}
+
+/* transport */
+.transport{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:26px}
+.tbtn{
+  background:var(--panel);border:1px solid var(--line);color:var(--txt);
+  width:64px;height:64px;border-radius:50%;font-size:26px;margin:0 22px;cursor:pointer;
+}
+.tbtn:active{transform:scale(.92)}
+.play{
+  width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#1db954,#19a34a);color:#03130a;font-size:38px;
+  box-shadow:0 10px 26px rgba(29,185,84,.45);
+}
+.play:active{transform:scale(.94)}
+
+/* volume */
+.volrow{display:flex;align-items:center;width:100%;margin-bottom:14px}
+.mute{background:none;border:0;color:var(--txt);font-size:24px;padding:0 14px 0 0;cursor:pointer}
+.hint{font-size:11px;color:#5b6080}
+
+/* settings sheet */
+.sheet{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  display:none;align-items:flex-end;z-index:10;
+}
+.sheet.open{display:flex}
+.sheet-card{
+  width:100%;background:#13141c;border-top:1px solid var(--line);
+  border-radius:22px 22px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom,0));
+}
+.sheet-card h3{font-size:18px;margin-bottom:6px}
+.sheet-card p{font-size:13px;color:var(--mut);margin-bottom:16px}
+.sheet-card label{display:block;font-size:12px;color:var(--mut);margin:10px 0 6px}
+.sheet-card input{
+  width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);
+  padding:13px 14px;border-radius:12px;font-size:16px;outline:none;
+}
+.sheet-actions{display:flex;margin-top:20px}
+.btn{flex:1;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;
+  background:linear-gradient(135deg,#1db954,#19a34a);color:#03130a;margin-left:8px}
+.btn.ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line);margin-left:0;margin-right:8px}
+
+/* very small screens (iPhone 5s = 320px wide) */
+@media (max-height:580px){
+  .art{max-width:200px;margin:4px 0 12px}
+  .glyph{font-size:60px}
+  .title{font-size:20px}
+  .play{width:78px;height:78px;font-size:32px}
+  .tbtn{width:56px;height:56px;margin:0 16px}
+}

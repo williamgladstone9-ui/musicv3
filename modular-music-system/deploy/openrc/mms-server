@@ -1,0 +1,29 @@
+#!/sbin/openrc-run
+# OpenRC service for the Modular Music System API/UI server (FastAPI/uvicorn).
+# postmarketOS uses OpenRC, not systemd.
+#
+# Install:  cp mms-server /etc/init.d/ && chmod +x /etc/init.d/mms-server
+#           rc-update add mms-server default
+#           rc-service mms-server start
+
+name="Modular Music System server"
+description="FastAPI control server (UI + remote API) for the music system"
+
+: "${MMS_USER:=music}"
+: "${MMS_DIR:=/home/music/modular-music-system/server}"
+: "${MMS_HOST:=0.0.0.0}"
+: "${MMS_PORT:=8000}"
+
+command="/home/music/modular-music-system/server/.venv/bin/uvicorn"
+command_args="app.main:app --host ${MMS_HOST} --port ${MMS_PORT}"
+command_user="${MMS_USER}"
+command_background="yes"
+directory="${MMS_DIR}"
+pidfile="/run/mms-server.pid"
+output_log="/var/log/mms-server.log"
+error_log="/var/log/mms-server.log"
+
+depend() {
+    need net
+    after mpd go-librespot
+}

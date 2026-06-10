@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0c0d12" />
+<title>Modular Music System — Control Center</title>
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark">♪</div>
+      <div class="brand-text">
+        <div class="brand-title">Modular Music</div>
+        <div class="brand-sub">Control Center</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="nowplaying"><span class="nav-ico">▶</span> Now Playing</button>
+      <button class="nav-item" data-view="library"><span class="nav-ico">≣</span> Library</button>
+      <button class="nav-item" data-view="downloads"><span class="nav-ico">↓</span> Downloads</button>
+      <button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span> Settings</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="status-row">
+        <span class="dot" id="netDot"></span><span id="netLabel">Checking…</span>
+      </div>
+      <div class="status-row">
+        <span class="src-pill" id="srcPill">—</span>
+      </div>
+      <div class="netmode" id="netModeWrap">
+        <span class="nm-label">Network</span>
+        <div class="nm-buttons">
+          <button class="nm" data-mode="hotspot" title="Be the remotes' hotspot">📶 Hotspot</button>
+          <button class="nm" data-mode="online" title="Go online to download">🌐 Online</button>
+        </div>
+      </div>
+      <div class="aux-note">Output → AUX jack</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- NOW PLAYING -->
+    <section class="view active" id="view-nowplaying">
+      <div class="np-wrap">
+        <div class="np-art" id="npArt"><span id="npArtGlyph">♪</span></div>
+        <div class="np-meta">
+          <div class="np-source" id="npSource">LOCAL</div>
+          <h1 class="np-title" id="npTitle">Nothing playing</h1>
+          <h2 class="np-artist" id="npArtist">—</h2>
+
+          <div class="seek">
+            <span class="time" id="curTime">0:00</span>
+            <input type="range" id="seekBar" min="0" max="100" value="0" />
+            <span class="time" id="durTime">0:00</span>
+          </div>
+
+          <div class="controls">
+            <button class="ctl" id="shuffleBtn" title="Shuffle">⤮</button>
+            <button class="ctl" id="prevBtn" title="Previous">⏮</button>
+            <button class="ctl ctl-main" id="playBtn" title="Play/Pause">▶</button>
+            <button class="ctl" id="nextBtn" title="Next">⏭</button>
+            <button class="ctl" id="repeatBtn" title="Repeat">⟲</button>
+          </div>
+
+          <div class="vol">
+            <button class="ctl" id="muteBtn" title="Mute">🔊</button>
+            <input type="range" id="volBar" min="0" max="100" value="50" />
+            <span class="vol-val" id="volVal">50</span>
+          </div>
+
+          <div class="source-switch">
+            <span class="ss-label">Source</span>
+            <div class="ss-buttons">
+              <button class="ss" data-src="auto">Auto</button>
+              <button class="ss" data-src="spotify">Spotify</button>
+              <button class="ss" data-src="local">Local</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="view" id="view-library">
+      <div class="view-head">
+        <h1>Library</h1>
+        <div class="head-actions">
+          <input type="search" id="libSearch" placeholder="Search tracks…" />
+          <button class="btn" id="playAllBtn">▶ Play all</button>
+          <button class="btn ghost" id="rescanBtn">⟳ Rescan</button>
+        </div>
+      </div>
+      <div class="track-list" id="trackList">
+        <div class="empty">No local tracks yet. Download some from the Downloads tab.</div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section class="view" id="view-downloads">
+      <div class="view-head">
+        <h1>Downloads</h1>
+        <button class="btn ghost" id="clearDoneBtn">Clear finished</button>
+      </div>
+      <div class="mode-banner" id="modeBanner">
+        <div class="mb-text">
+          <b id="mbTitle">You're in Hotspot mode</b>
+          <span id="mbSub">The phones are connected but there's no internet. Switch online to download (the remotes drop until you switch back).</span>
+        </div>
+        <button class="btn" id="mbToggle">🌐 Go online</button>
+      </div>
+      <div class="dl-add">
+        <input type="text" id="dlUrl" placeholder="Paste a Spotify track / album / playlist link…" />
+        <button class="btn" id="dlAddBtn">↓ Download</button>
+      </div>
+      <div class="dl-hint" id="dlHint">Downloads need internet. Music is saved to the RT and plays offline forever.</div>
+      <div class="dl-list" id="dlList">
+        <div class="empty">No downloads queued.</div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="view-head"><h1>Settings &amp; Status</h1></div>
+      <div class="cards">
+        <div class="card">
+          <h3>Connectivity</h3>
+          <div class="kv"><span>Internet</span><b id="setNet">—</b></div>
+          <div class="kv"><span>Spotify streaming</span><b id="setSpot">—</b></div>
+          <div class="kv"><span>Active source</span><b id="setSrc">—</b></div>
+        </div>
+        <div class="card">
+          <h3>Audio Output</h3>
+          <div class="kv"><span>Route</span><b>Headphone / AUX jack</b></div>
+          <div class="kv"><span>Master volume</span><b id="setVol">—</b></div>
+          <div class="kv"><span>Mixer</span><b>ALSA (hardware)</b></div>
+        </div>
+        <div class="card">
+          <h3>Network mode</h3>
+          <div class="kv"><span>Current mode</span><b id="setMode">—</b></div>
+          <div class="kv"><span>Radio</span><b>Built-in Wi-Fi (single)</b></div>
+          <p class="muted">One radio: it's either the remotes' hotspot OR online to download — not both. Flip it from Now&nbsp;Playing or the Downloads tab.</p>
+        </div>
+        <div class="card">
+          <h3>Remotes</h3>
+          <div class="kv"><span>Remote address</span><b id="setRemoteUrl">http://music.local:8000/remote/</b></div>
+          <p class="muted">On each iPhone: join the <b>ModularMusic</b> Wi-Fi, open Safari to the address above, then <b>Share → Add to Home Screen</b>. It runs fullscreen like a real app. No App Store, no Mac, no internet needed.</p>
+        </div>
+        <div class="card">
+          <h3>About</h3>
+          <p class="muted">Surface RT (postmarketOS) + MPD (offline) + go-librespot (online Spotify) unified behind one API. Volume is global at the ALSA layer so it's identical across sources. Just three devices — the RT and two iPhones.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

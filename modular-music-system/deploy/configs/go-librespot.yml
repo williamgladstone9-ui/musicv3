@@ -1,0 +1,32 @@
+# go-librespot configuration (online real-Spotify backend).
+# Docs: https://github.com/devgianlu/go-librespot
+#
+# Runs the RT as a Spotify Connect device. Requires Spotify Premium and the
+# internet -- it is the "online" half of the hybrid. When offline this simply
+# can't connect, and the system falls back to MPD automatically.
+
+device_name: "Surface RT Music"
+device_type: speaker
+bitrate: 320
+
+# Use the same ALSA device as MPD so both backends share the AUX jack.
+audio_backend: alsa
+audio_device: default
+
+# We DON'T let librespot own the volume -- the system ALSA master is the single
+# source of truth (set in audio.py / amixer). external volume keeps Spotify's
+# internal volume at 100% so the hardware mixer is the real control.
+volume_steps: 100
+initial_volume: 100
+external_volume: false
+
+# Expose the HTTP + WebSocket control API the Python server talks to.
+server:
+  enabled: true
+  address: 127.0.0.1
+  port: 3678
+  allow_origin: "*"
+
+# Credentials cache so it reconnects without re-pairing.
+credentials:
+  type: zeroconf   # pair from any Spotify app on the same network

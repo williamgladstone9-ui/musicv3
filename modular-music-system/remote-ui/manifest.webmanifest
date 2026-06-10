@@ -1,0 +1,13 @@
+{
+  "name": "Music Remote",
+  "short_name": "Remote",
+  "description": "Remote control for the Modular Music System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0d12",
+  "theme_color": "#0c0d12",
+  "icons": [
+    { "src": "assets/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
